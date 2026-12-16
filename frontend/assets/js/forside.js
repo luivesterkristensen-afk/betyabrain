@@ -23,6 +23,8 @@ export function forside(place){
     div.appendChild(joinKnap)
     place.appendChild(div)
 
+    
+
 
 
 }
