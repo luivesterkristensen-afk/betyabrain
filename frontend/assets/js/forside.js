@@ -9,6 +9,25 @@ export function forside(place, socket){
     const createKnap = document.createElement("button")
     const joinKnap = document.createElement("button")
 
+    createKnap.addEventListener("click", () => {
+    socket.emit("createLobby", (pin) => {
+        lobbySide(place, pin);
+    });
+});
+
+joinKnap.addEventListener("click", () => {
+    const pin = prompt("Indtast lobbyens PIN")?.trim();
+    if (!pin) return;
+
+    socket.emit("joinLobby", pin, (joined) => {
+        if (joined) {
+            lobbySide(place, pin);
+        } else {
+            alert("Der findes ingen lobby med den PIN.");
+        }
+    });
+});
+
     div.id="div"
     overskrift.id="navn"
     text.id="doText"
