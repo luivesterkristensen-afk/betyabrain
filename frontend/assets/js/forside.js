@@ -1,4 +1,6 @@
-export function forside(place){
+import { lobbySide } from "./sider/lobby.js";
+
+export function forside(place, socket){
     place.innerHTML=""
     const div = document.createElement("div")
     const overskrift = document.createElement("h1")
@@ -24,15 +26,24 @@ export function forside(place){
     place.appendChild(div)
 
 createKnap.addEventListener("click", () => {
-    console.log("nigger");
-    // createSide()
- });
+    socket.emit("createLobby", (pin) => {
+        lobbySide(place, pin);
+    });
+});
  
  
- joinKnap.addEventListener("click", () => {
-    console.log("niggers");
-    // joinSide()
- });
+joinKnap.addEventListener("click", () => {
+    const pin = prompt("Indtast lobbyens PIN")?.trim();
+    if (!pin) return;
+
+    socket.emit("joinLobby", pin, (joined) => {
+        if (joined) {
+            lobbySide(place, pin);
+        } else {
+            alert("Der findes ingen lobby med den PIN.");
+        }
+    });
+});
 
 
 
