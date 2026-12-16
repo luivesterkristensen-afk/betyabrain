@@ -1,3 +1,4 @@
+import { createSide } from "./createLobby.js"
 export function forside(place){
     place.innerHTML=""
     const div = document.createElement("div")
@@ -17,20 +18,18 @@ export function forside(place){
     createKnap.innerText = "Create"
     joinKnap.innerText = "Join"
 
-    div.appendChild(overskrift)
+    place.appendChild(overskrift)
     div.appendChild(text)
     div.appendChild(createKnap)
     div.appendChild(joinKnap)
     place.appendChild(div)
 
 createKnap.addEventListener("click", () => {
-    console.log("nigger");
-    // createSide()
+    createSide(place);
  });
  
  
  joinKnap.addEventListener("click", () => {
-    console.log("niggers");
     // joinSide()
  });
 
