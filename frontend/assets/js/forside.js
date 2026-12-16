@@ -25,11 +25,13 @@ export function forside(place){
 
 createKnap.addEventListener("click", () => {
     console.log("nigger");
+    // createSide()
  });
  
  
  joinKnap.addEventListener("click", () => {
     console.log("niggers");
+    // joinSide()
  });
 
 
