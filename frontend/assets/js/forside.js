@@ -45,15 +45,5 @@ joinKnap.addEventListener("click", () => {
     div.appendChild(joinKnap)
     place.appendChild(div)
 
-createKnap.addEventListener("click", () => {
-    console.log("nigger");
-    // createSide()
- });
- 
- 
- joinKnap.addEventListener("click", () => {
-    console.log("niggers");
-    // joinSide()
- });
 
 }
