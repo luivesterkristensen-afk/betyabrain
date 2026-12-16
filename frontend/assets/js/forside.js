@@ -1,9 +1,7 @@
 import { lobbySide } from "./sider/lobby.js";
-
-export function forside(place, socket){
 import { createSide } from "./createLobby.js"
 import { joinSide } from "./joinLobby.js"
-export function forside(place){
+export function forside(place, socket){
     place.innerHTML=""
     const div = document.createElement("div")
     const overskrift = document.createElement("h1")
@@ -38,7 +36,5 @@ createKnap.addEventListener("click", () => {
     console.log("niggers");
     // joinSide()
  });
-
-
 
 }
