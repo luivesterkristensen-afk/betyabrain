@@ -1,4 +1,5 @@
 import { createSide } from "./createLobby.js"
+import { joinSide } from "./joinLobby.js"
 export function forside(place){
     place.innerHTML=""
     const div = document.createElement("div")
@@ -30,7 +31,7 @@ createKnap.addEventListener("click", () => {
  
  
  joinKnap.addEventListener("click", () => {
-    // joinSide()
+    joinSide(place)
  });
 
 
