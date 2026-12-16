@@ -1,0 +1,25 @@
+{
+  "name": "betyabrain",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/luivesterkristensen-afk/betyabrain#readme",
+  "bugs": {
+    "url": "https://github.com/luivesterkristensen-afk/betyabrain/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luivesterkristensen-afk/betyabrain.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "socket.io": "^4.8.4"
+  }
+}
