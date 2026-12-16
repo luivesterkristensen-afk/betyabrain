@@ -3,7 +3,7 @@ import { forside } from "./forside.js"
 export function joinSide(place){
         place.innerHTML=""
         const div = document.createElement("div")
-        const tilbageKnap = document.createElement("button")
+        const tilbageKnap = document.createElement("img")
         const overskrift = document.createElement("h1")
         const usernamelabel = document.createElement("label")
         const pinLabel = document.createElement("label")
@@ -16,7 +16,7 @@ export function joinSide(place){
         joinknap.innerText="Join"
         usernamelabel.innerText="Username"
         pinLabel.innerText="PIN"
-        tilbageKnap.innerText="tilbage"
+        tilbageKnap.src="./assets/img/exitImg.svg"
 
         place.appendChild(overskrift)
         place.appendChild(tilbageKnap)

@@ -3,7 +3,7 @@ import { forside } from "./forside.js"
 export function createSide(place){
     place.innerHTML=""
     const div = document.createElement("div")
-    const tilbageKnap = document.createElement("button")
+    const tilbageKnap = document.createElement("img")
     const overskrift = document.createElement("h1")
     const createKnap = document.createElement("button")
     const text = document.createElement("lable")
@@ -12,7 +12,7 @@ export function createSide(place){
     overskrift.innerText="Bet Ya Brain"
     createKnap.innerText="Create"
     text.innerText="Username"
-    tilbageKnap.innerText="tilbage"
+    tilbageKnap.src="./assets/img/exitImg.svg"
 
     place.appendChild(overskrift)
     place.appendChild(tilbageKnap)
@@ -24,4 +24,4 @@ export function createSide(place){
     tilbageKnap.addEventListener("click", () => {
         forside(place)
      });
-}
+}   
