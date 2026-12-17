@@ -6,7 +6,6 @@ const socket = io()
 
 const app = document.querySelector("#app");
 forside(app, socket);
-betSide(app);
 
 
 
