@@ -18,9 +18,25 @@ export function betSide(place){
     urDiv.appendChild(img)
     urDiv.appendChild(tid)
     place.appendChild(urDiv)
+    
+    let time =60
+   let Interval = setInterval(() =>{
+        time=time-1
+        tid.innerText=time
+        if(time===0){
+            clearInterval(Interval)
+            
 
+        }
+
+    },1000)
+    setTimeout(() => {
+       
+
+
+    },60000)
     img.src="./assets/img/urIcon.svg"
-    tid.innerText="3:00/skal lige linke den rigtige tid"
+    
 
     
     
