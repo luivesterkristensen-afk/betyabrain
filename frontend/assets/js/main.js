@@ -1,4 +1,5 @@
 import { forside } from "./forside.js";
+import { betSide } from "./sider/betingSide.js";
 import { lobbySide } from "./sider/lobby.js";
 import { io } from "/socket.io/socket.io.esm.min.js";
 const socket = io()
@@ -9,6 +10,7 @@ forside(app, socket);
 socket.on("lobbyUpdated", (lobby) => {
     lobbySide(app, lobby);
 });
+
 
 
 

@@ -1,0 +1,44 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe75b"></stop>
+      <stop offset=".5" stop-color="#ffb900"></stop>
+      <stop offset="1" stop-color="#e86b00"></stop>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff"></stop>
+      <stop offset="1" stop-color="#f2eee9"></stop>
+    </linearGradient>
+  </defs>
+
+  <!-- Urkant -->
+  <circle cx="256" cy="256" r="229" fill="url(#gold)" stroke="#171313" stroke-width="12"></circle>
+  <circle cx="256" cy="256" r="190" fill="url(#face)" stroke="#171313" stroke-width="9"></circle>
+
+  <!-- Time-markeringer -->
+  <g fill="#211e22" stroke="#080808" stroke-width="4">
+    <rect x="246" y="75" width="20" height="42" rx="10"></rect>
+    <rect x="246" y="395" width="20" height="42" rx="10"></rect>
+    <rect x="75" y="246" width="42" height="20" rx="10"></rect>
+    <rect x="395" y="246" width="42" height="20" rx="10"></rect>
+    <rect x="157" y="111" width="20" height="38" rx="10" transform="rotate(-35 167 130)"></rect>
+    <rect x="335" y="363" width="20" height="38" rx="10" transform="rotate(-35 345 382)"></rect>
+    <rect x="335" y="111" width="20" height="38" rx="10" transform="rotate(35 345 130)"></rect>
+    <rect x="157" y="363" width="20" height="38" rx="10" transform="rotate(35 167 382)"></rect>
+    <rect x="91" y="169" width="38" height="20" rx="10" transform="rotate(25 110 179)"></rect>
+    <rect x="383" y="323" width="38" height="20" rx="10" transform="rotate(25 402 333)"></rect>
+    <rect x="383" y="169" width="38" height="20" rx="10" transform="rotate(-25 402 179)"></rect>
+    <rect x="91" y="323" width="38" height="20" rx="10" transform="rotate(-25 110 333)"></rect>
+  </g>
+
+  <!-- Visere -->
+  <g fill="#242126" stroke="#080808" stroke-width="5" stroke-linejoin="round">
+    <path d="M256 256 L169 178 Q151 161 164 148 Q177 137 192 151 L270 238 Z"></path>
+    <path d="M256 256 L382 175 Q401 163 411 179 Q419 194 399 205 L269 276 Z"></path>
+  </g>
+
+  <!-- Midterpunkt -->
+  <circle cx="256" cy="256" r="29" fill="url(#gold)" stroke="#111" stroke-width="5"></circle>
+  <ellipse cx="248" cy="245" rx="9" ry="6" fill="#fff49a" transform="rotate(-35 248 245)"></ellipse>
+</svg>
