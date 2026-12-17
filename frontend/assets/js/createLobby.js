@@ -1,6 +1,6 @@
 import { forside } from "./forside.js"
 
-export function createSide(place){
+export function createSide(place, socket){
     place.innerHTML=""
     const div = document.createElement("div")
     const tilbageKnap = document.createElement("img")
@@ -20,6 +20,17 @@ export function createSide(place){
     div.appendChild(text)
     div.appendChild(usernamelable)
     place.appendChild(div)
+
+    createKnap.addEventListener("click", () => {
+    const username = usernamelable.value.trim();
+
+    if (username === "") {
+        alert("Skriv dit brugernavn først.");
+        return;
+    }
+
+    socket.emit("createLobby", username);
+});
 
     tilbageKnap.addEventListener("click", () => {
         forside(place)

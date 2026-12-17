@@ -8,30 +8,44 @@ const httpServer = createServer(app);
 const io = new Server(httpServer);
 const frontendPath = fileURLToPath(new URL("../frontend/", import.meta.url));
 
-const lobbyPins = new Set();
+const lobbies = new Map();
 
 io.on("connection", (socket) => {
-    socket.on("createLobby", (reply) => {
+    socket.on("createLobby", (username) => {
+        if (typeof username !== "string" || username.trim() === "") return;
+
         let pin;
         do {
             pin = String(Math.floor(100000 + Math.random() * 900000));
-        } while (lobbyPins.has(pin));
+        } while (lobbies.has(pin));
 
-        lobbyPins.add(pin);
+        const players = [username.trim()];
+        lobbies.set(pin, players);
         socket.join(pin);
-        reply(pin);
+        io.to(pin).emit("lobbyUpdated", { pin, players });
     });
 
-    socket.on("joinLobby", (pin, reply) => {
-        if (!lobbyPins.has(pin)) {
-            reply(false);
+    socket.on("joinLobby", (data, reply) => {
+        if (typeof reply !== "function") return;
+
+        const players = lobbies.get(data?.pin);
+        if (!players) {
+            reply({ error: "Der findes ingen lobby med den PIN." });
             return;
         }
 
-        socket.join(pin);
-        reply(true);
+        if (typeof data.username !== "string" || !data.username.trim()) {
+            reply({ error: "Skriv dit brugernavn." });
+            return;
+        }
+
+        players.push(data.username.trim());
+        socket.join(data.pin);
+        reply({});
+        io.to(data.pin).emit("lobbyUpdated", { pin: data.pin, players });
     });
 });
+
 
 app.use(express.static(frontendPath));
 
