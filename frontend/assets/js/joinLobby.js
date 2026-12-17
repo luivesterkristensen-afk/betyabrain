@@ -1,6 +1,6 @@
 import { forside } from "./forside.js"
 
-export function joinSide(place){
+export function joinSide(place, socket){
         place.innerHTML=""
         const div = document.createElement("div")
         const tilbageKnap = document.createElement("img")
@@ -28,6 +28,21 @@ export function joinSide(place){
         place.appendChild(div)
 
 
+        joinknap.addEventListener("click", () => {
+    const username = usernameInput.value.trim();
+    const pin = pinInput.value.trim();
+
+    if (!username || !pin) {
+        alert("Udfyld både brugernavn og PIN.");
+        return;
+    }
+
+    socket.emit("joinLobby", { username, pin }, (svar) => {
+        if (svar.error) {
+            alert(svar.error);
+        }
+    });
+});
     
         tilbageKnap.addEventListener("click", () => {
             forside(place)
