@@ -1,0 +1,46 @@
+.bidding-players {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.5rem;
+    min-height: 4.5rem;
+    margin: 1.5rem 0 0.75rem;
+    padding: 0.5rem;
+    border: 1px solid #444;
+    list-style: none;
+}
+
+.bidding-players li {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    flex: 1 1 9rem;
+    min-width: 0;
+}
+
+.bidding-players__player,
+.bidding-players__bid {
+    padding: 0.375rem 0.75rem;
+    background: #e2e2e2;
+    color: #171717;
+    text-align: center;
+}
+
+.bidding-players__player {
+    justify-self: stretch;
+    overflow-wrap: anywhere;
+}
+
+.bidding-players__bid {
+    position: relative;
+    font-weight: bold;
+}
+
+.bidding-players__bid::after {
+    position: absolute;
+    top: 100%;
+    left: calc(50% - 0.375rem);
+    border: 0.375rem solid transparent;
+    border-top-color: #e2e2e2;
+    content: "";
+}
