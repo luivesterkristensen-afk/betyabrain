@@ -30,17 +30,3 @@ export function questionSide(place, socket, pin, category, question, round) {
     section.append(heading, questionText, ...buttons, status);
     place.replaceChildren(section);
 }
-
-export function showFinalScores(place, scores) {
-    const heading = document.createElement("h1");
-    heading.textContent = "Slutstilling";
-    const list = document.createElement("ol");
-
-    for (const { username, score } of scores) {
-        const player = document.createElement("li");
-        player.textContent = `${username} · ${score} point`;
-        list.appendChild(player);
-    }
-
-    place.replaceChildren(heading, list);
-}

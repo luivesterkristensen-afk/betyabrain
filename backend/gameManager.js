@@ -205,7 +205,11 @@ submitAnswer = (playerId, choice) => {
     return { correct, points, score: player.score, roundComplete };
 };
 
-getScores = () => Array.from(this.players.values(), ({ username, score }) => ({ username, score }))
-    .sort((a, b) => b.score - a.score);
+getLeaderboard = () => ({
+    round: this.round,
+    totalRounds: TOTAL_ROUNDS,
+    scores: Array.from(this.players.values(), ({ username, score }) => ({ username, score }))
+        .sort((a, b) => b.score - a.score),
+});
 
 }

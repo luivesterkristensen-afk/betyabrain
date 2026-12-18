@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { fileURLToPath } from "node:url";
-import { GameManager, TOTAL_ROUNDS } from "./gameManager.js";
+import { GameManager } from "./gameManager.js";
 import express from "express";
 import { Server } from "socket.io";
 
@@ -174,10 +174,11 @@ io.on("connection", (socket) => {
         reply(result);
         if (result.roundComplete) {
             setTimeout(() => {
-                if (game.round === TOTAL_ROUNDS) {
-                    io.to(pin).emit("gameFinished", pin, game.getScores());
-                } else {
-                    openBidding(pin, game, game.startRound());
+                const leaderboard = game.getLeaderboard();
+                io.to(pin).emit("leaderboardUpdated", pin, leaderboard);
+
+                if (leaderboard.round < leaderboard.totalRounds) {
+                    setTimeout(() => openBidding(pin, game, game.startRound()), 5000);
                 }
             }, 2000);
         }
