@@ -1,4 +1,4 @@
-export function chooseCategorySite(place, socket, pin, { winner, winnerId, highestBid, categories }) {
+export function chooseCategorySite(place, socket, pin, { winner, winnerId, highestBid, categories, round }) {
     const section = document.createElement("section");
     const heading = document.createElement("h1");
     heading.textContent = "Vælg en kategori";
@@ -17,7 +17,7 @@ export function chooseCategorySite(place, socket, pin, { winner, winnerId, highe
             button.type = "button";
             button.textContent = category.name;
             button.addEventListener("click", () => {
-                socket.emit("chooseCategory", { pin, categoryId: category.id }, (result) => {
+                socket.emit("chooseCategory", { pin, round, categoryId: category.id }, (result) => {
                     if (result.error) status.textContent = result.error;
                 });
             });

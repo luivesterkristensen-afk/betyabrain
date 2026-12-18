@@ -1,6 +1,8 @@
 import categories from "./category.json" with { type: "json" };
 import questions from "./questions.json" with { type: "json" };
 
+export const TOTAL_ROUNDS = 5;
+
 /* REGLER: 
 
 Du kan bidde på en kategoripulje
@@ -25,6 +27,8 @@ export class GameManager{
     this.ownerId = ownerId;
     this.players = new Map();
     this.bids = new Map();
+    this.ignoredPlayers = new Set();
+    this.round = 0;
     this.biddingOpen = false;
     this.biddingEndsAt = 0;
     this.biddingWinnerId = null;
@@ -45,6 +49,7 @@ getBiddingPlayers = () => {
         username: player.username,
         bidCoins: player.bidCoins,
         bid: this.bids.get(playerId) ?? null,
+        ignored: this.ignoredPlayers.has(playerId),
     }));
 };
 
@@ -52,9 +57,22 @@ startGame = (playerId) => {
     if (playerId !== this.ownerId) {
         return { error: "Kun lobbyens ejer kan starte spillet." };
     }
-    if (this.biddingEndsAt) {
+    if (this.round) {
         return { error: "Spillet er allerede startet." };
     }
+
+    return this.startRound();
+};
+
+startRound = () => {
+    this.round++;
+    this.bids.clear();
+    this.ignoredPlayers.clear();
+    this.answeredPlayers.clear();
+    this.biddingWinnerId = null;
+    this.selectedCategory = null;
+    this.currentQuestion = null;
+    this.categoryPool = [];
 
     const availableCategories = categories.slice(0, 25);
     while (this.categoryPool.length < 3 && availableCategories.length > 0) {
@@ -65,7 +83,7 @@ startGame = (playerId) => {
 
     this.biddingOpen = true;
     this.biddingEndsAt = Date.now() + 60_000;
-    return { endsAt: this.biddingEndsAt, categories: this.categoryPool };
+    return { endsAt: this.biddingEndsAt, categories: this.categoryPool, round: this.round, totalRounds: TOTAL_ROUNDS };
 };
 
 playerBid = (playerId, amount) => {
@@ -74,6 +92,9 @@ playerBid = (playerId, amount) => {
 
     if (!this.biddingOpen || Date.now() >= this.biddingEndsAt) {
         return { error: "Budrunden er lukket." };
+    }
+    if (this.ignoredPlayers.has(playerId)) {
+        return { error: "Du har sprunget budrunden over." };
     }
     if (!Number.isInteger(amount) || amount < 1 || amount > player.bidCoins) {
         return { error: `Skriv et helt tal fra 1 til ${player.bidCoins}.` };
@@ -88,10 +109,7 @@ playerBid = (playerId, amount) => {
     return {};
 };
 
-finishBidding = () => {
-    if (!this.biddingOpen) return;
-    this.biddingOpen = false;
-
+getHighestBid = () => {
     let winnerId = null;
     let highestBid = 0;
 
@@ -102,12 +120,39 @@ finishBidding = () => {
         }
     }
 
-    if (winnerId === null) return { winner: null };
+    return { winnerId, highestBid };
+};
+
+ignoreBidding = (playerId) => {
+    if (!this.biddingOpen || Date.now() >= this.biddingEndsAt || !this.players.has(playerId)) {
+        return { error: "Budrunden er lukket." };
+    }
+    if (playerId === this.getHighestBid().winnerId) {
+        return { error: "Du har det højeste bud." };
+    }
+
+    this.ignoredPlayers.add(playerId);
+    return {};
+};
+
+everyoneElseIgnored = () => {
+    const { winnerId } = this.getHighestBid();
+    return [...this.players.keys()].every((playerId) => playerId === winnerId || this.ignoredPlayers.has(playerId));
+};
+
+finishBidding = () => {
+    if (!this.biddingOpen) return;
+    this.biddingOpen = false;
+
+    const { winnerId, highestBid } = this.getHighestBid();
+    if (winnerId === null) {
+        return { winner: null, ...this.startQuestion(this.categoryPool[0]) };
+    }
     this.biddingWinnerId = winnerId;
 
     const player = this.players.get(winnerId);
     player.bidCoins -= highestBid;
-    return { winner: player.username, winnerId, highestBid, categories: this.categoryPool };
+    return { winner: player.username, winnerId, highestBid, categories: this.categoryPool, round: this.round };
 };
 
 chooseCategory = (playerId, categoryId) => {
@@ -124,6 +169,10 @@ chooseCategory = (playerId, categoryId) => {
         return { error: "Kategorien er ikke i rundens pulje." };
     }
 
+    return this.startQuestion(category);
+};
+
+startQuestion = (category) => {
     const categoryQuestions = questions[category.id];
     if (!categoryQuestions?.length) {
         return { error: "Der er ingen spørgsmål i kategorien." };
@@ -152,8 +201,11 @@ submitAnswer = (playerId, choice) => {
     const multiplier = playerId === this.biddingWinnerId ? 2 : 1;
     const points = correct ? 5 * multiplier : 0;
     player.score += points;
-    return { correct, points, score: player.score };
+    const roundComplete = this.answeredPlayers.size === this.players.size;
+    return { correct, points, score: player.score, roundComplete };
 };
 
+getScores = () => Array.from(this.players.values(), ({ username, score }) => ({ username, score }))
+    .sort((a, b) => b.score - a.score);
 
 }

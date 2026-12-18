@@ -1,4 +1,4 @@
-export function questionSide(place, socket, pin, category, question) {
+export function questionSide(place, socket, pin, category, question, round) {
     const section = document.createElement("section");
     const heading = document.createElement("h1");
     heading.textContent = category.name;
@@ -14,7 +14,7 @@ export function questionSide(place, socket, pin, category, question) {
         button.addEventListener("click", () => {
             for (const option of buttons) option.disabled = true;
 
-            socket.emit("submitAnswer", { pin, choice: index }, (result) => {
+            socket.emit("submitAnswer", { pin, round, choice: index }, (result) => {
                 if (result.error) {
                     status.textContent = result.error;
                     return;
@@ -29,4 +29,18 @@ export function questionSide(place, socket, pin, category, question) {
 
     section.append(heading, questionText, ...buttons, status);
     place.replaceChildren(section);
+}
+
+export function showFinalScores(place, scores) {
+    const heading = document.createElement("h1");
+    heading.textContent = "Slutstilling";
+    const list = document.createElement("ol");
+
+    for (const { username, score } of scores) {
+        const player = document.createElement("li");
+        player.textContent = `${username} · ${score} point`;
+        list.appendChild(player);
+    }
+
+    place.replaceChildren(heading, list);
 }
