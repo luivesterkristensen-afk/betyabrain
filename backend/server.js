@@ -123,7 +123,19 @@ io.on("connection", (socket) => {
         }
 
         reply({});
-        io.to(pin).emit("categoryChosen", pin, result.category);
+        io.to(pin).emit("categoryChosen", pin, result.category, result.question);
+    });
+
+    socket.on("submitAnswer", (data, reply) => {
+        if (typeof reply !== "function") return;
+
+        const game = games.get(data?.pin);
+        if (!game || !socket.rooms.has(data.pin)) {
+            reply({ error: "Du er ikke med i lobbyen." });
+            return;
+        }
+
+        reply(game.submitAnswer(socket.id, data.choice));
     });
 });
 

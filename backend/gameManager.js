@@ -1,4 +1,5 @@
 import categories from "./category.json" with { type: "json" };
+import questions from "./questions.json" with { type: "json" };
 
 /* REGLER: 
 
@@ -29,11 +30,13 @@ export class GameManager{
     this.biddingWinnerId = null;
     this.categoryPool = [];
     this.selectedCategory = null;
+    this.currentQuestion = null;
+    this.answeredPlayers = new Set();
 }
 
 addPlayer = (playerId, username) => {
     if (!this.players.has(playerId)) {
-        this.players.set(playerId, { username, bidCoins: 20 });
+        this.players.set(playerId, { username, bidCoins: 20, score: 0 });
     }
 };
 
@@ -121,8 +124,35 @@ chooseCategory = (playerId, categoryId) => {
         return { error: "Kategorien er ikke i rundens pulje." };
     }
 
+    const categoryQuestions = questions[category.id];
+    if (!categoryQuestions?.length) {
+        return { error: "Der er ingen spørgsmål i kategorien." };
+    }
+
     this.selectedCategory = category;
-    return { category };
+    this.currentQuestion = categoryQuestions[Math.floor(Math.random() * categoryQuestions.length)];
+    const { text, choices } = this.currentQuestion;
+    return { category, question: { text, choices } };
+};
+
+submitAnswer = (playerId, choice) => {
+    const player = this.players.get(playerId);
+    const question = this.currentQuestion;
+
+    if (!player || !question || !Number.isInteger(choice) || choice < 0 || choice >= question.choices.length) {
+        return { error: "Svaret kunne ikke registreres." };
+    }
+
+    if (this.answeredPlayers.has(playerId)) {
+        return { error: "Du har allerede svaret." };
+    }
+
+    this.answeredPlayers.add(playerId);
+    const correct = choice === question.answer;
+    const multiplier = playerId === this.biddingWinnerId ? 2 : 1;
+    const points = correct ? 5 * multiplier : 0;
+    player.score += points;
+    return { correct, points, score: player.score };
 };
 
 

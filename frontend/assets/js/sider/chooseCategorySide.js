@@ -27,9 +27,3 @@ export function chooseCategorySite(place, socket, pin, { winner, winnerId, highe
 
     place.replaceChildren(section);
 }
-
-export function showChosenCategory(place, category) {
-    const heading = document.createElement("h1");
-    heading.textContent = `Kategori: ${category.name}`;
-    place.replaceChildren(heading);
-}
