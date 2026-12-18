@@ -1,6 +1,7 @@
 import { forside } from "./forside.js";
 import { betSide } from "./sider/betingSide.js";
-import { questionSide, showFinalScores } from "./sider/questionSide.js";
+import { questionSide } from "./sider/questionSide.js";
+import { leaderboard } from "./sider/leaderboard.js";
 import { lobbySide } from "./sider/lobby.js";
 import { io } from "/socket.io/socket.io.esm.min.js";
 const socket = io()
@@ -24,9 +25,9 @@ socket.on("categoryChosen", (pin, category, question, round) => {
     questionSide(app, socket, pin, category, question, round);
 });
 
-socket.on("gameFinished", (pin, scores) => {
+socket.on("leaderboardUpdated", (pin, standings) => {
     if (pin !== activePin) return;
-    showFinalScores(app, scores);
+    leaderboard(app, standings);
 });
 
 
