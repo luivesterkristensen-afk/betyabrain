@@ -1,0 +1,23 @@
+# Bet Ya Brain: a plain HTML/CSS/JS frontend (no framework, no compile step)
+# plus an Express + Socket.IO backend for real-time multiplayer games.
+
+[build]
+  # The backend is the only npm package. With it as the base directory, Netlify
+  # installs its dependencies with npm (from package-lock.json) before building.
+  base = "backend"
+  # Nothing to compile: the frontend is served as is. Relative to the base.
+  publish = "../frontend"
+
+[build.environment]
+  # Netlify Server needs Node.js 24 or later.
+  NODE_VERSION = "24"
+
+# The game backend runs on Netlify Server, started from
+# backend/netlify/server/index.mjs. Pages and assets come from the CDN; only
+# Socket.IO traffic (client script, polling and WebSocket) reaches the server.
+[server]
+  path = "/socket.io/*"
+
+# Lobbies and games are kept in memory, so all players must share one instance.
+[server.scale]
+  max = 1
