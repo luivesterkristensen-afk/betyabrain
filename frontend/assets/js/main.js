@@ -4,7 +4,7 @@ import { questionSide } from "./sider/questionSide.js";
 import { leaderboard } from "./sider/leaderboard.js";
 import { lobbySide } from "./sider/lobby.js";
 import { io } from "/socket.io/socket.io.esm.min.js";
-const socket = io()
+const socket = io({ addTrailingSlash: false });
 
 const app = document.querySelector("#app");
 let activePin;

@@ -6,7 +6,7 @@ import { Server } from "socket.io";
 
 const app = express();
 const httpServer = createServer(app);
-const io = new Server(httpServer);
+const io = new Server(httpServer, { addTrailingSlash: false });
 const frontendPath = fileURLToPath(new URL("../frontend/", import.meta.url));
 
 const lobbies = new Map();

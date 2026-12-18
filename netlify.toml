@@ -16,7 +16,7 @@
 # backend/netlify/server/index.mjs. Pages and assets come from the CDN; only
 # Socket.IO traffic (client script, polling and WebSocket) reaches the server.
 [server]
-  path = "/socket.io/*"
+  path = ["/socket.io", "/socket.io/*"]
 
 # Lobbies and games are kept in memory, so all players must share one instance.
 [server.scale]
