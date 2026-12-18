@@ -1,6 +1,6 @@
 import { chooseCategorySite } from "./chooseCategorySide.js";
 
-export function betSide(place, socket, pin, players, categories){
+export function betSide(place, socket, pin, players, { categories, round, totalRounds }){
 
     place.innerHTML=""
 
@@ -9,6 +9,10 @@ export function betSide(place, socket, pin, players, categories){
     place.appendChild(overskrift)
 
     overskrift.innerText="Bet Ya Brain"
+
+    const roundLabel = document.createElement("p");
+    roundLabel.textContent = `Runde ${round} af ${totalRounds}`;
+    place.appendChild(roundLabel);
 
 
 
@@ -21,22 +25,13 @@ export function betSide(place, socket, pin, players, categories){
     urDiv.appendChild(tid)
     place.appendChild(urDiv)
     
-    let time =60
-   let Interval = setInterval(() =>{
-        time=time-1
-        tid.innerText=time
-        if(time===0){
-            clearInterval(Interval)
-            
-
-        }
-
-    },1000)
-    setTimeout(() => {
-       
-
-
-    },60000)
+    let time = 60;
+    tid.textContent = time;
+    const interval = setInterval(() => {
+        time--;
+        tid.textContent = time;
+        if (time === 0) clearInterval(interval);
+    }, 1000);
     img.src="./assets/img/urIcon.svg"
     
 
@@ -58,7 +53,7 @@ export function betSide(place, socket, pin, players, categories){
     place.appendChild(playerList);
 
     const showPlayers = (players) => {
-        const cards = players.map(({ username, bidCoins, bid }) => {
+        const cards = players.map(({ username, bidCoins, bid, ignored }) => {
             const card = document.createElement("li");
 
             if (bid !== null) {
@@ -70,7 +65,7 @@ export function betSide(place, socket, pin, players, categories){
 
             const player = document.createElement("span");
             player.className = "bidding-players__player";
-            player.textContent = `${username} · ${bidCoins} coins`;
+            player.textContent = `${username} · ${bidCoins} coins${ignored ? " · Sprunget over" : ""}`;
             card.appendChild(player);
             return card;
         });
@@ -97,7 +92,7 @@ export function betSide(place, socket, pin, players, categories){
     betDiv.appendChild(ignorKnap)
 
     betknap.innerText="Bet"
-    ignorKnap.innerText="Ignor"
+    ignorKnap.innerText="Ignorer"
 
     const status = document.createElement("p");
     status.setAttribute("role", "status");
@@ -107,9 +102,23 @@ export function betSide(place, socket, pin, players, categories){
     betknap.addEventListener("click", () => {
         const amount = Number(betInput.value);
 
-        socket.emit("playerBid", { pin, amount }, (svar) => {
+        socket.emit("playerBid", { pin, round, amount }, (svar) => {
             if (betknap.disabled) return;
             status.textContent = svar.error ?? `Dit bud på ${amount} bid coins er lagt.`;
+        });
+    });
+
+    ignorKnap.addEventListener("click", () => {
+        socket.emit("ignoreBidding", { pin, round }, (result) => {
+            if (result.error) {
+                status.textContent = result.error;
+                return;
+            }
+
+            betInput.disabled = true;
+            betknap.disabled = true;
+            ignorKnap.disabled = true;
+            status.textContent = "Du sprang budrunden over.";
         });
     });
 
@@ -118,16 +127,13 @@ export function betSide(place, socket, pin, players, categories){
 
         socket.off("biddingFinished", finishBidding);
         socket.off("biddingUpdated", updatePlayers);
-        clearInterval(Interval);
+        clearInterval(interval);
         tid.textContent = "0";
         betInput.disabled = true;
         betknap.disabled = true;
 
-        if (result.winner) {
-            chooseCategorySite(place, socket, pin, result);
-        } else {
-            status.textContent = "Ingen lagde et bud.";
-        }
+        ignorKnap.disabled = true;
+        if (result.winner) chooseCategorySite(place, socket, pin, result);
     };
 
     socket.on("biddingFinished", finishBidding);
