@@ -80,12 +80,12 @@ io.on("connection", (socket) => {
 
         reply({});
         // Bed alle spillere i lobbyen om at åbne budsiden.
-        io.to(pin).emit("gameStarted", pin, game.getBiddingPlayers());
+        io.to(pin).emit("gameStarted", pin, game.getBiddingPlayers(), result.categories);
 
         setTimeout(() => {
             const result = game.finishBidding();
             io.to(pin).emit("biddingUpdated", pin, game.getBiddingPlayers());
-            io.to(pin).emit("biddingFinished", result);
+            io.to(pin).emit("biddingFinished", result, pin);
         }, Math.max(0, result.endsAt - Date.now()));
     });
 
@@ -104,6 +104,26 @@ io.on("connection", (socket) => {
         if (!result.error) {
             io.to(pin).emit("biddingUpdated", pin, game.getBiddingPlayers());
         }
+    });
+
+    socket.on("chooseCategory", (data, reply) => {
+        if (typeof reply !== "function") return;
+
+        const pin = data?.pin;
+        const game = games.get(pin);
+        if (!game || !socket.rooms.has(pin)) {
+            reply({ error: "Du er ikke med i lobbyen." });
+            return;
+        }
+
+        const result = game.chooseCategory(socket.id, data.categoryId);
+        if (result.error) {
+            reply(result);
+            return;
+        }
+
+        reply({});
+        io.to(pin).emit("categoryChosen", pin, result.category);
     });
 });
 

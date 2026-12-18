@@ -1,4 +1,6 @@
-export function betSide(place, socket, pin, players){
+import { chooseCategorySite } from "./chooseCategorySide.js";
+
+export function betSide(place, socket, pin, players, categories){
 
     place.innerHTML=""
 
@@ -40,20 +42,14 @@ export function betSide(place, socket, pin, players){
 
     
     
-    const genreDiv = document.createElement("div")
-    const genre1 = document.createElement("button")
-    const genre2 = document.createElement("button")
-    const genre3 = document.createElement("button") 
-    
-    
-    place.appendChild(genreDiv)
-    genreDiv.appendChild(genre1)
-    genreDiv.appendChild(genre2)
-    genreDiv.appendChild(genre3)
-
-    genre1.innerText="Genre"
-    genre2.innerText="Genre"
-    genre3.innerText="Genre"
+    const genreDiv = document.createElement("div");
+    place.appendChild(genreDiv);
+    for (const category of categories) {
+        const button = document.createElement("button");
+        button.textContent = category.name;
+        button.disabled = true;
+        genreDiv.appendChild(button);
+    }
     
     
     const playerList = document.createElement("ul");
@@ -117,13 +113,23 @@ export function betSide(place, socket, pin, players){
         });
     });
 
-    socket.once("biddingFinished", ({ winner, highestBid }) => {
+    const finishBidding = (result, finishedPin) => {
+        if (finishedPin !== pin) return;
+
+        socket.off("biddingFinished", finishBidding);
         socket.off("biddingUpdated", updatePlayers);
+        clearInterval(Interval);
+        tid.textContent = "0";
         betInput.disabled = true;
         betknap.disabled = true;
-        status.textContent = winner
-            ? `${winner} vandt med et bud på ${highestBid} bid coins.`
-            : "Ingen lagde et bud.";
-    });
+
+        if (result.winner) {
+            chooseCategorySite(place, socket, pin, result);
+        } else {
+            status.textContent = "Ingen lagde et bud.";
+        }
+    };
+
+    socket.on("biddingFinished", finishBidding);
 
 }

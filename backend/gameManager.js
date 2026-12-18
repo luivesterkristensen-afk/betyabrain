@@ -1,3 +1,5 @@
+import categories from "./category.json" with { type: "json" };
+
 /* REGLER: 
 
 Du kan bidde på en kategoripulje
@@ -24,6 +26,9 @@ export class GameManager{
     this.bids = new Map();
     this.biddingOpen = false;
     this.biddingEndsAt = 0;
+    this.biddingWinnerId = null;
+    this.categoryPool = [];
+    this.selectedCategory = null;
 }
 
 addPlayer = (playerId, username) => {
@@ -48,9 +53,16 @@ startGame = (playerId) => {
         return { error: "Spillet er allerede startet." };
     }
 
+    const availableCategories = categories.slice(0, 25);
+    while (this.categoryPool.length < 3 && availableCategories.length > 0) {
+        const index = Math.floor(Math.random() * availableCategories.length);
+        const [category] = availableCategories.splice(index, 1);
+        this.categoryPool.push(category);
+    }
+
     this.biddingOpen = true;
     this.biddingEndsAt = Date.now() + 60_000;
-    return { endsAt: this.biddingEndsAt };
+    return { endsAt: this.biddingEndsAt, categories: this.categoryPool };
 };
 
 playerBid = (playerId, amount) => {
@@ -88,10 +100,29 @@ finishBidding = () => {
     }
 
     if (winnerId === null) return { winner: null };
+    this.biddingWinnerId = winnerId;
 
     const player = this.players.get(winnerId);
     player.bidCoins -= highestBid;
-    return { winner: player.username, highestBid };
+    return { winner: player.username, winnerId, highestBid, categories: this.categoryPool };
+};
+
+chooseCategory = (playerId, categoryId) => {
+    if (playerId !== this.biddingWinnerId) {
+        return { error: "Kun vinderen af budrunden kan vælge kategori." };
+    }
+
+    if (this.selectedCategory) {
+        return { error: "Der er allerede valgt en kategori." };
+    }
+
+    const category = this.categoryPool.find(({ id }) => id === categoryId);
+    if (!category) {
+        return { error: "Kategorien er ikke i rundens pulje." };
+    }
+
+    this.selectedCategory = category;
+    return { category };
 };
 
 
