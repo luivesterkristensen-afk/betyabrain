@@ -1,0 +1,102 @@
+{
+    "historie": [
+        { "text": "Hvilket år sluttede Anden Verdenskrig?", "choices": ["1939", "1945", "1950"], "answer": 1 },
+        { "text": "I hvilket land står pyramiderne ved Giza?", "choices": ["Egypten", "Grækenland", "Italien"], "answer": 0 }
+    ],
+    "sport": [
+        { "text": "Hvor mange spillere starter et fodboldhold normalt med på banen?", "choices": ["9", "10", "11"], "answer": 2 },
+        { "text": "Hvilken sport spilles ved Wimbledon?", "choices": ["Badminton", "Tennis", "Squash"], "answer": 1 }
+    ],
+    "geografi": [
+        { "text": "Hvilket kontinent ligger Brasilien i?", "choices": ["Sydamerika", "Afrika", "Asien"], "answer": 0 },
+        { "text": "Hvilket hav er det største?", "choices": ["Atlanterhavet", "Det Indiske Ocean", "Stillehavet"], "answer": 2 }
+    ],
+    "musik": [
+        { "text": "Hvor mange strenge har en almindelig guitar?", "choices": ["4", "6", "8"], "answer": 1 },
+        { "text": "Hvilket instrument har normalt både sorte og hvide tangenter?", "choices": ["Klaver", "Violin", "Trompet"], "answer": 0 }
+    ],
+    "film": [
+        { "text": "Hvilken type fisk er Nemo i Find Nemo?", "choices": ["Haj", "Guldfisk", "Klovnfisk"], "answer": 2 },
+        { "text": "Hvad hedder snemanden i Frost?", "choices": ["Sven", "Olaf", "Kristoffer"], "answer": 1 }
+    ],
+    "tv-serier": [
+        { "text": "Hvad hedder den gule familie med Homer og Marge?", "choices": ["Simpson", "Griffin", "Flintstone"], "answer": 0 },
+        { "text": "Hvilken serie handler om seks venner, der mødes på caféen Central Perk?", "choices": ["The Office", "Seinfeld", "Friends"], "answer": 2 }
+    ],
+    "videospil": [
+        { "text": "Hvilket spil er kendt for en verden bygget af blokke og figuren Creeper?", "choices": ["Tetris", "Minecraft", "Rocket League"], "answer": 1 },
+        { "text": "Hvad styrer man i Rocket League?", "choices": ["Biler", "Fly", "Tog"], "answer": 0 }
+    ],
+    "mad-og-drikke": [
+        { "text": "Hvad er hovedingrediensen i guacamole?", "choices": ["Agurk", "Kartoffel", "Avocado"], "answer": 2 },
+        { "text": "Hvilket land forbindes traditionelt med sushi?", "choices": ["Japan", "Grækenland", "Mexico"], "answer": 0 }
+    ],
+    "dyr": [
+        { "text": "Hvor mange ben har en edderkop?", "choices": ["6", "8", "10"], "answer": 1 },
+        { "text": "Hvilket af disse dyr er et pattedyr?", "choices": ["Krokodille", "Haj", "Delfin"], "answer": 2 }
+    ],
+    "natur": [
+        { "text": "Hvilket træ vokser agern på?", "choices": ["Eg", "Birk", "Gran"], "answer": 0 },
+        { "text": "Hvilken af disse planter formerer sig med sporer?", "choices": ["Rose", "Bregne", "Solsikke"], "answer": 1 }
+    ],
+    "rummet": [
+        { "text": "Hvilken planet kaldes den røde planet?", "choices": ["Venus", "Jupiter", "Mars"], "answer": 2 },
+        { "text": "Hvad hedder Jordens naturlige satellit?", "choices": ["Månen", "Solen", "Mars"], "answer": 0 }
+    ],
+    "teknologi": [
+        { "text": "Hvilken enhed bruges typisk til at indtaste bogstaver på en computer?", "choices": ["Skærm", "Tastatur", "Højttaler"], "answer": 1 },
+        { "text": "Hvilken af disse filendelser bruges til billeder?", "choices": [".mp3", ".txt", ".png"], "answer": 2 }
+    ],
+    "videnskab": [
+        { "text": "Hvad er det kemiske symbol for ilt?", "choices": ["O", "I", "H"], "answer": 0 },
+        { "text": "Hvad hedder processen, hvor planter bruger lys til at danne sukker?", "choices": ["Fordampning", "Fotosyntese", "Kondensation"], "answer": 1 }
+    ],
+    "matematik": [
+        { "text": "Hvad er 7 gange 8?", "choices": ["48", "54", "56"], "answer": 2 },
+        { "text": "Hvor mange grader er der i en ret vinkel?", "choices": ["90", "45", "180"], "answer": 0 }
+    ],
+    "sprog": [
+        { "text": "Hvad betyder det engelske ord 'cat'?", "choices": ["Hund", "Kat", "Fugl"], "answer": 1 },
+        { "text": "På hvilket sprog betyder 'bonjour' goddag?", "choices": ["Italiensk", "Spansk", "Fransk"], "answer": 2 }
+    ],
+    "litteratur": [
+        { "text": "Hvem skrev Den lille havfrue?", "choices": ["H.C. Andersen", "Karen Blixen", "Astrid Lindgren"], "answer": 0 },
+        { "text": "Hvem skrev Romeo og Julie?", "choices": ["Charles Dickens", "William Shakespeare", "Jane Austen"], "answer": 1 }
+    ],
+    "kunst": [
+        { "text": "Hvem malede Mona Lisa?", "choices": ["Claude Monet", "Pablo Picasso", "Leonardo da Vinci"], "answer": 2 },
+        { "text": "Hvilket materiale formes en klassisk lerskulptur af?", "choices": ["Ler", "Glas", "Papir"], "answer": 0 }
+    ],
+    "mytologi": [
+        { "text": "Hvad hedder tordenguden i nordisk mytologi?", "choices": ["Loke", "Thor", "Balder"], "answer": 1 },
+        { "text": "Hvilken græsk gud forbindes med havet?", "choices": ["Apollon", "Hermes", "Poseidon"], "answer": 2 }
+    ],
+    "danmark": [
+        { "text": "På hvilken ø ligger Odense?", "choices": ["Fyn", "Sjælland", "Bornholm"], "answer": 0 },
+        { "text": "Hvad kaldes det danske flag?", "choices": ["Union Jack", "Dannebrog", "Trikoloren"], "answer": 1 }
+    ],
+    "hovedstaeder": [
+        { "text": "Hvad er Norges hovedstad?", "choices": ["Bergen", "Trondheim", "Oslo"], "answer": 2 },
+        { "text": "Hvad er Japans hovedstad?", "choices": ["Tokyo", "Kyoto", "Osaka"], "answer": 0 }
+    ],
+    "transport": [
+        { "text": "Hvilket transportmiddel kører normalt på skinner?", "choices": ["Bus", "Tog", "Færge"], "answer": 1 },
+        { "text": "Hvilket fartøj kan sejle under havets overflade?", "choices": ["Kano", "Sejlbåd", "Ubåd"], "answer": 2 }
+    ],
+    "opfindelser": [
+        { "text": "Hvilken opfindelse forbindes med brødrene Wright?", "choices": ["Motorflyet", "Radioen", "Dampmaskinen"], "answer": 0 },
+        { "text": "Hvad bruger man et termometer til at måle?", "choices": ["Fart", "Temperatur", "Afstand"], "answer": 1 }
+    ],
+    "kroppen": [
+        { "text": "Hvilket organ pumper blod rundt i kroppen?", "choices": ["Lungerne", "Leveren", "Hjertet"], "answer": 2 },
+        { "text": "Hvilken sans bruger du til at registrere lyd?", "choices": ["Høresansen", "Lugtesansen", "Smagssansen"], "answer": 0 }
+    ],
+    "vejr-og-klima": [
+        { "text": "Hvilket instrument måler lufttrykket?", "choices": ["Kompas", "Barometer", "Termometer"], "answer": 1 },
+        { "text": "Hvad kaldes små vanddråber i luften ved jordoverfladen, som gør det svært at se?", "choices": ["Hagl", "Rim", "Tåge"], "answer": 2 }
+    ],
+    "braetspil": [
+        { "text": "Hvilken brik må kun flyttes diagonalt i skak?", "choices": ["Løberen", "Tårnet", "Springeren"], "answer": 0 },
+        { "text": "I hvilket spil danner man ord med bogstavbrikker på en spilleplade?", "choices": ["Ludo", "Scrabble", "Skak"], "answer": 1 }
+    ]
+}
