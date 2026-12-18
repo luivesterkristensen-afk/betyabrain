@@ -1,4 +1,4 @@
-export function betSide(place){
+export function betSide(place, socket, pin, players){
 
     place.innerHTML=""
 
@@ -56,7 +56,38 @@ export function betSide(place){
     genre3.innerText="Genre"
     
     
-    const playerList = document.createElement("div")
+    const playerList = document.createElement("ul");
+    playerList.className = "bidding-players";
+    playerList.setAttribute("aria-label", "Spillere og bud");
+    place.appendChild(playerList);
+
+    const showPlayers = (players) => {
+        const cards = players.map(({ username, bidCoins, bid }) => {
+            const card = document.createElement("li");
+
+            if (bid !== null) {
+                const bidLabel = document.createElement("span");
+                bidLabel.className = "bidding-players__bid";
+                bidLabel.textContent = `Bud: ${bid}`;
+                card.appendChild(bidLabel);
+            }
+
+            const player = document.createElement("span");
+            player.className = "bidding-players__player";
+            player.textContent = `${username} · ${bidCoins} coins`;
+            card.appendChild(player);
+            return card;
+        });
+
+        playerList.replaceChildren(...cards);
+    };
+
+    const updatePlayers = (updatedPin, updatedPlayers) => {
+        if (updatedPin === pin) showPlayers(updatedPlayers);
+    };
+
+    showPlayers(players);
+    socket.on("biddingUpdated", updatePlayers);
     
     
     const betDiv = document.createElement("div")
@@ -72,9 +103,27 @@ export function betSide(place){
     betknap.innerText="Bet"
     ignorKnap.innerText="Ignor"
 
+    const status = document.createElement("p");
+    status.setAttribute("role", "status");
+    betDiv.appendChild(status);
 
+    betInput.inputMode = "numeric";
+    betknap.addEventListener("click", () => {
+        const amount = Number(betInput.value);
 
+        socket.emit("playerBid", { pin, amount }, (svar) => {
+            if (betknap.disabled) return;
+            status.textContent = svar.error ?? `Dit bud på ${amount} bid coins er lagt.`;
+        });
+    });
 
-
+    socket.once("biddingFinished", ({ winner, highestBid }) => {
+        socket.off("biddingUpdated", updatePlayers);
+        betInput.disabled = true;
+        betknap.disabled = true;
+        status.textContent = winner
+            ? `${winner} vandt med et bud på ${highestBid} bid coins.`
+            : "Ingen lagde et bud.";
+    });
 
 }

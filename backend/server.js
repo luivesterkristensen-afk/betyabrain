@@ -1,5 +1,6 @@
 import { createServer } from "node:http";
 import { fileURLToPath } from "node:url";
+import { GameManager } from "./gameManager.js";
 import express from "express";
 import { Server } from "socket.io";
 
@@ -9,6 +10,7 @@ const io = new Server(httpServer);
 const frontendPath = fileURLToPath(new URL("../frontend/", import.meta.url));
 
 const lobbies = new Map();
+const games = new Map();
 
 io.on("connection", (socket) => {
     socket.on("createLobby", (username) => {
@@ -21,6 +23,9 @@ io.on("connection", (socket) => {
 
         const players = [username.trim()];
         lobbies.set(pin, players);
+        const game = new GameManager(socket.id);
+        game.addPlayer(socket.id, username.trim());
+        games.set(pin, game);
         socket.join(pin);
         io.to(pin).emit("lobbyUpdated", { pin, players });
     });
@@ -39,10 +44,66 @@ io.on("connection", (socket) => {
             return;
         }
 
+        const game = games.get(data.pin);
+        if (game.biddingEndsAt) {
+            reply({ error: "Spillet er allerede startet." });
+            return;
+        }
+
+        if (socket.rooms.has(data.pin)) {
+            reply({});
+            return;
+        }
+
+        game.addPlayer(socket.id, data.username.trim());
         players.push(data.username.trim());
         socket.join(data.pin);
         reply({});
         io.to(data.pin).emit("lobbyUpdated", { pin: data.pin, players });
+    });
+
+    socket.on("startGame", (pin, reply) => {
+        if (typeof reply !== "function") return;
+
+        const game = games.get(pin);
+        if (!game) {
+            reply({ error: "Lobbyen findes ikke." });
+            return;
+        }
+
+        // Tjek, om den spiller, der trykkede, ejer lobbyen.
+        const result = game.startGame(socket.id);
+        if (result?.error) {
+            reply(result);
+            return;
+        }
+
+        reply({});
+        // Bed alle spillere i lobbyen om at åbne budsiden.
+        io.to(pin).emit("gameStarted", pin, game.getBiddingPlayers());
+
+        setTimeout(() => {
+            const result = game.finishBidding();
+            io.to(pin).emit("biddingUpdated", pin, game.getBiddingPlayers());
+            io.to(pin).emit("biddingFinished", result);
+        }, Math.max(0, result.endsAt - Date.now()));
+    });
+
+    socket.on("playerBid", (data, reply) => {
+        if (typeof reply !== "function") return;
+
+        const pin = data?.pin;
+        const game = games.get(pin);
+        if (!game || !socket.rooms.has(pin)) {
+            reply({ error: "Du er ikke med i lobbyen." });
+            return;
+        }
+
+        const result = game.playerBid(socket.id, data.amount);
+        reply(result);
+        if (!result.error) {
+            io.to(pin).emit("biddingUpdated", pin, game.getBiddingPlayers());
+        }
     });
 });
 

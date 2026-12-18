@@ -8,7 +8,11 @@ const app = document.querySelector("#app");
 forside(app, socket);
 
 socket.on("lobbyUpdated", (lobby) => {
-    lobbySide(app, lobby);
+    lobbySide(app, lobby, socket);
+});
+
+socket.on("gameStarted", (pin, players) => {
+    betSide(app, socket, pin, players);
 });
 
 

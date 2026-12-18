@@ -1,4 +1,4 @@
-export function lobbySide(place, { pin, players }) {
+export function lobbySide(place, { pin, players }, socket) {
     place.innerHTML = `
         <h1>Bet Ya Brain</h1>
         <h2></h2>
@@ -14,4 +14,14 @@ export function lobbySide(place, { pin, players }) {
         player.textContent = username;
         playerList.appendChild(player);
     }
+
+    const startBtn = place.querySelector("button");
+
+startBtn.addEventListener("click", () => {
+    socket.emit("startGame", pin, (svar) => {
+        if (svar.error) {
+            alert(svar.error);
+        }
+    });
+});
 }
